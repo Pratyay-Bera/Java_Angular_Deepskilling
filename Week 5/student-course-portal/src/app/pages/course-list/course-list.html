@@ -1,0 +1,13 @@
+<p *ngIf="isLoading">Loading courses...</p>
+
+<div class="course-grid" *ngIf="!isLoading && courses.length > 0; else noCourses">
+  <app-course-card
+    *ngFor="let course of courses; let i = index; trackBy: trackByCourseId"
+    [course]="course"
+    (enrollRequested)="onEnroll($event)">
+  </app-course-card>
+</div>
+
+<ng-template #noCourses>
+  <p>No courses available.</p>
+</ng-template>

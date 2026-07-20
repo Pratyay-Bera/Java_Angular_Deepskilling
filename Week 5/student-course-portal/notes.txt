@@ -1,0 +1,33 @@
+notes.txt — Angular Project File Reference
+
+1. angular.json
+   Workspace configuration file — defines build targets, file paths, assets, styles, and project-wide settings for the Angular CLI.
+
+2. tsconfig.json
+   Root TypeScript configuration — sets base compiler options (strict mode, target JS version, module resolution) shared across the project.
+
+3. tsconfig.app.json
+   App-specific TypeScript config — extends tsconfig.json with settings specific to compiling the application source (excludes test/spec files).
+
+4. package.json
+   Lists project dependencies (Angular packages, RxJS, etc.), dev dependencies, and npm scripts (start, build, test).
+
+5. src/main.ts
+   Application entry point — bootstraps the root component (AppComponent) using bootstrapApplication() in standalone mode.
+
+6. src/app/app.config.ts
+   Standalone app configuration — registers providers (router, HTTP client, etc.) used to bootstrap the application (replaces app.module.ts).
+
+7. src/app/app.component.ts
+   Root component — the top-level component that hosts the entire application and its template (app.component.html).
+
+8. src/index.html
+   The single HTML page shell served to the browser — contains the <app-root> tag where Angular injects the app, and loads global assets.
+
+BUILD OUTPUT:
+main-[hash].js = compiled application code (components, logic, Angular framework bootstrap)
+
+BUDGETS (angular.json → production config):
+- maximumWarning: bundle size threshold that triggers a build WARNING (build still succeeds) — e.g. 500kB for initial bundle.
+- maximumError: bundle size threshold that triggers a build FAILURE (build stops) — e.g. 1MB for initial bundle.
+- These enforce performance discipline by preventing the app's JS/CSS bundles from growing unchecked.

@@ -1,0 +1,12 @@
+<div [ngSwitch]="course.gradeStatus" class="course-card">
+  <p>ID: {{ course.id }}</p>
+  <p>Name: {{ course.name }}</p>
+  <p>Code: {{ course.code }}</p>
+  <p>Credits: {{ course.credits }}</p>
+
+  <span *ngSwitchCase="'passed'" class="badge badge--green">Passed</span>
+  <span *ngSwitchCase="'failed'" class="badge badge--red">Failed</span>
+  <span *ngSwitchCase="'pending'" class="badge badge--grey">Pending</span>
+
+  <button (click)="enrollRequested.emit(course.id)">Enroll</button>
+</div>
